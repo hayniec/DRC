@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Double Run Creek | Practical Home Care</title>
+    <style>
+        /* GLOBAL STYLES */
+        :root {
+            --primary-blue: #003366;
+            /* Trust/Veteran Blue */
+            --accent-gold: #D4AF37;
+            /* Subtle accent */
+            --text-dark: #333333;
+            --text-light: #666666;
+            --bg-light: #f4f6f8;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #002244;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        /* HEADER */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background-color: var(--bg-light);
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            color: var(--primary-blue);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--text-light);
+        }
+
+        /* AUDIENCE SECTION */
+        .audience {
+            padding: 60px 20px;
+            background: var(--white);
+            text-align: center;
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 40px auto 0;
+        }
+
+        .audience-card {
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+        }
+
+        .audience-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        /* PILLARS SECTION (Alternating Layout) */
+        .pillar-section {
+            padding: 80px 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .pillar-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .pillar-text {
+            flex: 1;
+        }
+
+        .pillar-visual {
+            flex: 1;
+            height: 300px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            color: #666;
+            font-weight: bold;
+        }
+
+        /* COMPLAINTS / RESOURCES */
+        .resources {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 40px auto 0;
+        }
+
+        .resource-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .resource-card h3 {
+            margin-top: 0;
+            color: var(--accent-gold);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #222;
+            color: #ccc;
+            padding: 50px 20px;
+            font-size: 0.9rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+        }
+
+        /* Mobile Utility */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            /* Simplified for prototype */
+            .pillar-container {
+                flex-direction: column;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Double Run Creek</div>
+            <nav class="nav-links">
+                <a href="#podcast">The Podcast</a>
+                <a href="#kit">Veteran Home Care Kit</a>
+                <a href="#community">Community</a>
+                <a href="#resources">Resources</a>
+            </nav>
+            <a href="#contact" class="btn btn-primary">Let's Talk (No Sales)</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1>Practical, Proven Home‑Based Care. <br>Without the Hype.</h1>
+        <p>Double Run Creek helps older adults and veterans stay safe, independent, and comfortable. Support without
+            pressure or complicated systems.</p>
+        <div style="margin-top: 20px;">
+            <a href="#contact" class="btn btn-primary">Talk About What Works</a>
+            <a href="#podcast" class="btn btn-outline" style="margin-left: 10px;">Listen to Real Stories</a>
+        </div>
+    </section>
+
+    <!-- AUDIENCE SECTION -->
+    <section class="audience">
+        <h2>Care That Respects How You Live</h2>
+        <p style="max-width: 600px; margin: 0 auto; color: #666;">We design for kitchens and back porches, not
+            boardrooms.</p>
+        <div class="audience-grid">
+            <div class="audience-card">
+                <h3>Older Adults</h3>
+                <p>Maintain safety in your own home without sacrificing your dignity or privacy.</p>
+            </div>
+            <div class="audience-card">
+                <h3>Family Caregivers</h3>
+                <p>Honest support for the invisible work you do managing care from near or far.</p>
+            </div>
+            <div class="audience-card">
+                <h3>Veterans</h3>
+                <p>Navigating complex VA systems to find solutions that actually fit your life.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PILLAR 1: THE PODCAST (Trust Anchor) -->
+    <section id="podcast" class="pillar-section">
+        <div class="pillar-container">
+            <div class="pillar-text">
+                <small style="text-transform: uppercase; letter-spacing: 1px; color: #666; font-weight: bold;">Pillar 1:
+                    Trust First</small>
+                <h2>The Double Run Creek Podcast</h2>
+                <p>Real stories from veterans, families, and caregivers. We explore home health care, aging in place,
+                    and the real tradeoffs families face.</p>
+                <p><strong>No sales pitches. Just listening.</strong></p>
+
+                <div style="margin: 20px 0;">
+                    <h3 style="color: var(--primary-blue); font-size: 1.2rem; margin-bottom: 10px;">Latest Episodes</h3>
+                    <ul style="list-style: disc; padding-left: 20px; color: #444;">
+                        <li style="margin-bottom: 10px;"><strong>Episode 1:</strong> The Invisible Work of Caregiving
+                        </li>
+                        <li style="margin-bottom: 10px;"><strong>Episode 2:</strong> Navigating the VA Maze</li>
+                        <li style="margin-bottom: 10px;"><strong>Episode 3:</strong> Safety vs. Independence</li>
+                    </ul>
+                </div>
+
+                <a href="#" class="btn btn-outline">Listen to Episodes</a>
+            </div>
+            <div class="pillar-visual">
+                <img src="https://placehold.co/600x400/e0e0e0/333333?text=Veterans+on+Porch"
+                    alt="Two veterans talking on a porch"
+                    style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+            </div>
+        </div>
+    </section>
+
+    <!-- PILLAR 2: THE KIT (Product as Service) -->
+    <section id="kit" class="pillar-section" style="background-color: #fafafa;">
+        <div class="pillar-container" style="flex-direction: row-reverse;">
+            <div class="pillar-text">
+                <small style="text-transform: uppercase; letter-spacing: 1px; color: #666; font-weight: bold;">Pillar 2:
+                    Practical Help</small>
+                <h2>The Veteran Home Care Kit</h2>
+                <p>A curated, practical combination of tools chosen for reliability. This is not a product store. It is
+                    a safety setup designed to address common in-home risks without overwhelming you.</p>
+                <ul style="margin-bottom: 20px;">
+                    <li>✓ Fall Awareness & Detection</li>
+                    <li>✓ Basic In-Home Monitoring</li>
+                    <li>✓ Human Guidance (No complex apps)</li>
+                </ul>
+                <a href="#" class="btn btn-primary">See What's In The Kit</a>
+            </div>
+            <div class="pillar-visual">
+                <img src="https://placehold.co/600x400/e0e0e0/333333?text=Care+Kit+Components"
+                    alt="Simple kit components on a kitchen table"
+                    style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+            </div>
+        </div>
+    </section>
+
+    <!-- COMMUNITY SECTION -->
+    <section id="community" style="padding: 60px 20px; background: var(--bg-light);">
+        <div style="max-width: 1000px; margin: 0 auto; text-align: center;">
+            <h2 style="color: var(--primary-blue); margin-bottom: 20px;">Our Community</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 40px; color: var(--text-light);">
+                Double Run Creek is a network of veterans, caregivers, and local organizations working together.
+            </p>
+
+            <h3
+                style="color: var(--primary-blue); border-bottom: 2px solid #ddd; padding-bottom: 10px; margin-bottom: 30px;">
+                Trusted Partners</h3>
+
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; text-align: left;">
+                <div
+                    style="background: var(--white); padding: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                    <h3 style="color: var(--primary-blue); margin-top: 0;">VFW Post 104</h3>
+                    <p style="color: #666;">Providing local support and resources for veterans in our region. Monthly
+                        meetups and advocacy.</p>
+                    <a href="#" style="color: var(--primary-blue); font-weight: bold; text-decoration: underline;">Visit
+                        Website</a>
+                </div>
+                <div
+                    style="background: var(--white); padding: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                    <h3 style="color: var(--primary-blue); margin-top: 0;">Area Agency on Aging</h3>
+                    <p style="color: #666;">Government-funded resources for seniors, including meal delivery and legal
+                        assistance.</p>
+                    <a href="#" style="color: var(--primary-blue); font-weight: bold; text-decoration: underline;">Get
+                        Details</a>
+                </div>
+                <div
+                    style="background: var(--white); padding: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                    <h3 style="color: var(--primary-blue); margin-top: 0;">Caregiver Alliance</h3>
+                    <p style="color: #666;">A support network for family caregivers. Online forums and local coffee
+                        meetups.</p>
+                    <a href="#" style="color: var(--primary-blue); font-weight: bold; text-decoration: underline;">Find
+                        Support</a>
+                </div>
+            </div>
+
+            <!-- Newsletter -->
+            <div
+                style="background: var(--primary-blue); color: var(--white); padding: 40px; border-radius: 8px; margin-top: 60px;">
+                <h3 style="color: var(--white); margin-top: 0;">Join the Conversation</h3>
+                <p style="margin-bottom: 20px;">We send a weekly newsletter with practical tips—no spam, no sales
+                    pitches.</p>
+                <form style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                    <input type="email" placeholder="Enter your email" aria-label="Email Address"
+                        style="padding: 12px; border-radius: 4px; border: none; min-width: 250px;">
+                    <button type="submit"
+                        style="padding: 12px 24px; background: var(--accent-gold); border: none; border-radius: 4px; font-weight: bold; cursor: pointer; color: var(--primary-blue);">Sign
+                        Up</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESOURCES (Addressing Complaints) -->
+    <section id="resources" class="resources">
+        <h2>Support You Can Trust</h2>
+        <p>Before you buy anything, get the facts.</p>
+        <div class="resource-grid">
+            <div class="resource-card">
+                <h3>Before You Buy Guide</h3>
+                <p>Questions to ask before buying devices or services. Know what tech can fix, and what it can't.</p>
+                <a href="#"
+                    style="text-decoration: underline; margin-top: 10px; display: block; color: var(--accent-gold);">Download
+                    PDF</a>
+            </div>
+            <div class="resource-card">
+                <h3>Plain-Language VA Help</h3>
+                <p>A translation of "system speak" into English. Why eligibility is confusing and where to start.</p>
+                <a href="#"
+                    style="text-decoration: underline; margin-top: 10px; display: block; color: var(--accent-gold);">Read
+                    Article</a>
+            </div>
+            <div class="resource-card">
+                <h3>Caregiver Reality Check</h3>
+                <p>Honest talk about the invisible work you do. You are not failing—this is just hard.</p>
+                <a href="#"
+                    style="text-decoration: underline; margin-top: 10px; display: block; color: var(--accent-gold);">Join
+                    Discussion</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" style="padding: 80px 20px; max-width: 800px; margin: 0 auto;">
+        <h2 style="color: var(--primary-blue); text-align: center;">Let's Talk (No Sales)</h2>
+        <p style="text-align: center; font-size: 1.2rem; color: #666; margin-bottom: 40px;">
+            We are here to help you navigate, not to sell you unnecessary gadgets.
+        </p>
+
+        <form
+            style="display: flex; flex-direction: column; gap: 20px; background: #f9f9f9; padding: 40px; border-radius: 8px;">
+            <div>
+                <label for="contact-name" style="display: block; margin-bottom: 5px; font-weight: bold;">Name</label>
+                <input type="text" id="contact-name" name="name"
+                    style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #ccc; box-sizing: border-box;">
+            </div>
+            <div>
+                <label for="contact-email" style="display: block; margin-bottom: 5px; font-weight: bold;">Email</label>
+                <input type="email" id="contact-email" name="email"
+                    style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #ccc; box-sizing: border-box;">
+            </div>
+            <div>
+                <label for="contact-message" style="display: block; margin-bottom: 5px; font-weight: bold;">How can we
+                    help?</label>
+                <textarea rows="5" id="contact-message" name="message"
+                    style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #ccc; box-sizing: border-box;"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="align-self: start; border: none; cursor: pointer;">Send
+                Message</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Double Run Creek</h4>
+                <p>Veteran-aware and caregiver-informed approach. Experience with home health, aging-in-place, and
+                    community care.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="#">The Podcast</a></li>
+                    <li><a href="#">The Care Kit</a></li>
+                    <li><a href="#">Community Partners</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Local Resources Directory</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 40px; border-top: 1px solid #444; padding-top: 20px;">
+            &copy; 2025 Double Run Creek. Practical Care for Real Life.
+        </div>
+    </footer>
+
+</body>
+
+</html>
